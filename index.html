@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dakahlia Agricultural Co. - Payroll</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="auth-section" class="card">
+            <div class="company-brand">
+                <span class="brand-text">Dakahlia</span>
+                <span class="brand-subtext">AGRICULTURAL CO</span>
+            </div>
+            <h2 id="auth-title">🔐 دخول الموظفين</h2>
+            <div class="input-group">
+                <input type="text" id="username" placeholder="رقم الموبايل">
+                <input type="password" id="password" placeholder="كلمة المرور">
+                <input type="password" id="user-pin" placeholder="رمز الأمان (PIN)" style="display: none;">
+            </div>
+            <button id="main-btn">دخول</button>
+            <div class="auth-links">
+                <p id="toggle-text">ليس لديك حساب؟ <a href="javascript:void(0)" id="toggle-link">إنشاء حساب جديد</a></p>
+            </div>
+            <p id="error-msg" class="error-text" style="color: red; display: none;"></p>
+        </div>
+
+        <div id="salary-section" class="card" style="display: none;">
+            <h3 style="color: #2e7d32;">أهلاً، <span id="display-name"></span> 👋</h3>
+            <div class="salary-card">
+                <div class="salary-row"><span>إجمالي الراتب</span><span id="total-val"></span></div>
+                <div class="salary-row"><span>التأمينات</span><span id="ins-val" class="minus"></span></div>
+                <div class="salary-row"><span>الرعاية الطبية</span><span id="med-val" class="minus"></span></div>
+                <hr>
+                <div class="salary-row net"><span>الصافي</span><span id="net-val"></span></div>
+            </div>
+            <button id="logout-btn" class="btn-outline">تسجيل خروج</button>
+        </div>
+
+        <div id="admin-panel" style="margin-top: 50px; text-align: center; opacity: 0.6;">
+            <button id="admin-access-btn" style="background: none; color: #888; border: none; font-size: 10px; cursor: pointer;">دخول المسؤولين</button>
+            <div id="admin-controls" style="display: none; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-top: 15px; border: 2px solid #2e7d32;">
+                <h4 style="color: #2e7d32;">تحديث رواتب الموظفين 📊</h4>
+                <p style="font-size: 12px; color: #666;">ارفع ملف CSV لتحديث البيانات فوراً</p>
+                <input type="file" id="csv-file" accept=".csv" style="font-size: 12px; margin: 10px 0;">
+                <button id="upload-btn" style="background: #1b5e20;">تحديث قاعدة البيانات 📂</button>
+                <p id="upload-status" style="font-size: 12px; color: #2e7d32; font-weight: bold; margin-top: 10px;"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
